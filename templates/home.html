@@ -1,0 +1,16 @@
+{% extends "main.html" %}
+{% block title %}الصفحة الشخصية{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title">مرحباً، {{ user.username }} 🎉</h3>
+        <p><strong>الايميل:</strong> {{ user.email }}</p>
+        <p><strong>المعرف (ID):</strong> {{ user.id }}</p>
+        <hr>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

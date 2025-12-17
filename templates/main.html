@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Flask App{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">MyFlaskApp</a>
+        <div>
+          {% if current_user.is_authenticated %}
+            <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('home') }}">الصفحة الرئيسية</a>
+            <a class="btn btn-outline-danger btn-sm" href="{{ url_for('logout') }}">تسجيل خروج</a>
+          {% else %}
+            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('signin') }}">تسجيل دخول</a>
+            <a class="btn btn-primary btn-sm" href="{{ url_for('signup') }}">تسجيل جديد</a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ msg }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

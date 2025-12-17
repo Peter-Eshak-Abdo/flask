@@ -1,0 +1,24 @@
+{% extends "main.html" %}
+{% block title %}تسجيل دخول{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-3">تسجيل دخول</h3>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">اسم المستخدم أو البريد الإلكتروني</label>
+            <input type="text" name="identifier" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">كلمة المرور</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button class="btn btn-success">دخول</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
